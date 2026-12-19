@@ -1,0 +1,31 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "real-estate-hono-cloudflare-bla",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "APP_NAME": "Painel Imobiliário"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "real-estate-hono-cloudflare-bla",
+      "database_id": "0cea459a-450d-40d4-9c07-eee9e94b5ea2",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "BUCKET",
+      "bucket_name": "real-estate-hono-cloudflare-media-bla","preview_bucket_name": "real-estate-hono-cloudflare-media-bla"
+    }
+  ]
+}
